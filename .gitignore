@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+models/
+checkpoints/
+runs/
+preds/
+examples/out/
+data/svg/
+data/tikz/
+data/html/
+assets/html/tailwind-*.css
+assets/html/rick.jpg
+assets/html/liberation-fonts-ttf-*/
+.env

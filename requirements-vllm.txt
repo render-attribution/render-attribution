@@ -1,0 +1,5 @@
+# Rollout server environment (train/gen_server.py): a separate env, because this vLLM needs transformers 5.
+vllm==0.21.0
+transformers==5.9.0
+torch==2.11.0
+pillow

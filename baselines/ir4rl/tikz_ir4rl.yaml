@@ -1,0 +1,33 @@
+# IR4RL baseline, row "+ IR4RL" of paper Tab. 3. Same as train/configs/tikz.yaml except the credit.
+#   train/launch.sh baselines/ir4rl/tikz_ir4rl.yaml ir4rl runs/tikz_ir4rl     (needs SELFSIM_ENCODER)
+domain: tikz
+model: models/SciTikZer-4B
+train_json: data/tikz/train.json
+dev_json: data/tikz/dev.json
+reward: appearance
+tau: 0.03
+lam: 0.5
+element_score: fidelity
+shared_definitions: 2                    # named nodes / coordinates, named styles, scope options
+structure_credit: 0
+shuffle_attribution: 0
+failure_localization: 1
+steps: 200
+images_per_rank: 8                       # x 2 GPUs = 16 images per step
+group_size: 8
+lr: 7.5e-6
+lora_rank: 32
+kl_init: 0.05
+kl_target: 0.02
+kl_min: 0.05
+temperature: 0.8
+top_p: 0.95
+max_new_tokens: 4096
+seed: 17
+eval_every: 25
+save_every: 10
+dev_n: 40
+stop_bad: 0.5
+stop_window: 5
+ir4rl_alpha: 10.0                        # paper default
+ir4rl_lam: 0.9                           # paper default

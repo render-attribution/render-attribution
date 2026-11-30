@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="130" viewBox="0 0 200 130"><rect x="16" y="38" width="64" height="44" rx="5" fill="#D3EBE3"/>
+<text x="48" y="66" class="t" text-anchor="middle">Encoder</text>
+<rect x="120" y="38" width="64" height="44" rx="5" fill="#E4DEF2"/>
+<text x="152" y="66" class="t" text-anchor="middle">Decoder</text>
+<path d=""/>
+<style>.t{font-family:Liberation Sans;font-weight:bold;font-size:17px;fill:#2A2A2A}</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs></svg>

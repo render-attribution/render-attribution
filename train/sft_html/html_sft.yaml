@@ -1,0 +1,46 @@
+### LLaMA-Factory SFT of the HTML start model (Qwen3-VL-4B-SFT) on ~44k WebSight pages.
+### The empty system prompt keeps the SFT prompt identical to the RL prompt.
+### Keep the global batch at 32 (per-device batch x GPUs x accumulation).
+model_name_or_path: models/Qwen3-VL-4B-Instruct
+image_max_pixels: 16777216
+video_max_pixels: 16384
+trust_remote_code: true
+
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 64
+lora_alpha: 128
+lora_target: all
+
+dataset: html_sft_train            # data/html/sft_train.json, register in dataset_info.json
+eval_dataset: html_sft_eval        # data/html/sft_eval.json
+template: qwen2_vl
+default_system: ""
+cutoff_len: 6144
+max_samples: 1000000
+overwrite_cache: true
+preprocessing_num_workers: 8
+dataloader_num_workers: 2
+
+output_dir: runs/html_sft_lora
+logging_steps: 10
+save_steps: 250
+plot_loss: true
+overwrite_output_dir: true
+report_to: none
+
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 2     # 4 GPUs
+learning_rate: 1.0e-4
+num_train_epochs: 1
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true
+gradient_checkpointing: true
+ddp_timeout: 180000000
+flash_attn: auto
+
+per_device_eval_batch_size: 2
+eval_strategy: steps
+eval_steps: 250

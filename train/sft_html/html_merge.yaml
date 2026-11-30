@@ -1,0 +1,11 @@
+### Merge the HTML SFT LoRA into models/HTML-SFT-4B, the RL start model
+model_name_or_path: models/Qwen3-VL-4B-Instruct
+adapter_name_or_path: runs/html_sft_lora
+template: qwen2_vl
+default_system: ""
+trust_remote_code: true
+finetuning_type: lora
+export_dir: models/HTML-SFT-4B
+export_size: 5
+export_device: cpu
+export_legacy_format: false

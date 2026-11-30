@@ -1,0 +1,32 @@
+# Training / scoring environment (Python 3.10). Versions are the ones the paper runs used.
+torch==2.13.0
+torchvision==0.28.0
+transformers==4.57.1
+peft==0.17.1
+accelerate==1.11.0
+safetensors==0.8.0
+lpips==0.1.4
+numpy==1.26.4
+scipy==1.15.3
+scikit-image==0.25.2
+pillow==12.3.0
+lxml==6.1.1
+cairosvg==2.9.0          # SVG renderer (the reward's)
+cssselect2==0.9.0
+tinycss2==1.5.1
+pymupdf==1.28.2          # TikZ: PDF rasterisation and content-stream attribution
+playwright==1.64.0       # HTML: headless Chromium (python -m playwright install chromium)
+psutil==7.2.2
+pyyaml==6.0.3
+matplotlib==3.10.9       # agent tools
+pyarrow==24.0.0          # data/build_records.py (DaTikZ parquet)
+datasets==4.0.0          # data/build_records.py fetch-websight
+# external binary: tectonic 0.17.0 (TikZ compiler), path in $TECTONIC
+# evaluation (eval/README.md lists the extra packages of the official Design2Code scorer)
+dreamsim==0.2.1
+numba
+defusedxml
+crystalbleu==0.1
+sacremoses
+pygments
+torchmetrics

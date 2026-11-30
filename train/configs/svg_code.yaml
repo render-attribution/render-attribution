@@ -1,0 +1,33 @@
+# SVG with the code-aware reward R = [(1 - LPIPS) + F1 + mean(Rel, E)] / 3, paper Tab. 6.
+#   GRPO:                        train/launch.sh train/configs/svg_code.yaml grpo   runs/svg_code_grpo
+#   RA-GRPO:                     train/launch.sh train/configs/svg_code.yaml ragrpo runs/svg_code_ragrpo
+#   RA-GRPO, no structure credit: ... ragrpo runs/svg_code_nostruct --set structure_credit=0
+domain: svg
+model: models/VFIG-4B
+train_json: data/svg/train.json
+dev_json: data/svg/dev.json
+reward: code
+tau: 0.03                                # 3% of the image diagonal
+lam: 0.5                                 # A_ik = (1 - lam) A_i + lam zbar_ik
+element_score: fidelity
+shared_definitions: 1                    # <g> ancestors, CSS rules, url()/href references
+structure_credit: 1
+shuffle_attribution: 0
+failure_localization: 1
+steps: 150
+images_per_rank: 4                       # x 2 GPUs = 8 images per step
+group_size: 8
+lr: 5.0e-5
+lora_rank: 32
+kl_init: 0.05
+kl_target: 0.02
+kl_min: 0.01
+temperature: 0.8
+top_p: 0.95
+max_new_tokens: 6144
+seed: 7
+eval_every: 25
+save_every: 25
+dev_n: 40
+stop_bad: 0.5
+stop_window: 5

@@ -1,0 +1,32 @@
+# TikZ, paper Tab. 3. Start model SciTikZer-4B, 200 steps on 2 GPUs.
+#   GRPO:    train/launch.sh train/configs/tikz.yaml grpo   runs/tikz_grpo
+#   RA-GRPO: train/launch.sh train/configs/tikz.yaml ragrpo runs/tikz_ragrpo
+domain: tikz
+model: models/SciTikZer-4B
+train_json: data/tikz/train.json
+dev_json: data/tikz/dev.json
+reward: appearance
+tau: 0.03
+lam: 0.5
+element_score: fidelity
+shared_definitions: 2                    # named nodes / coordinates, named styles, scope options
+structure_credit: 0
+shuffle_attribution: 0
+failure_localization: 1
+steps: 200
+images_per_rank: 8                       # x 2 GPUs = 16 images per step
+group_size: 8
+lr: 7.5e-6
+lora_rank: 32
+kl_init: 0.05
+kl_target: 0.02
+kl_min: 0.05
+temperature: 0.8
+top_p: 0.95
+max_new_tokens: 4096
+seed: 17
+eval_every: 25
+save_every: 25
+dev_n: 40
+stop_bad: 0.5
+stop_window: 5

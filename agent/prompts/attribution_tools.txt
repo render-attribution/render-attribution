@@ -1,0 +1,8 @@
+Also the attribution tools, which read an id render of program.svg and know which element and code line
+drew each pixel. Use them to decide what to edit:
+- findings: call it first, and again after each batch of edits. It lists the wrong elements, ranked by error, each
+  with its code line, measured values and, where possible, an edit already verified by rendering.
+- who_draws(x, y): for a spot you see in compare or pixel_diff, which element and code line drew it.
+- fit(line): before changing an element's position, size or colour, its values measured in input.png.
+They only report; make every change yourself with Edit.
+compare and pixel_diff also append the current findings, so every check of the render shows them.

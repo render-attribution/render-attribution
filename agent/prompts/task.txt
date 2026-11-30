@@ -1,0 +1,16 @@
+Files in the current directory:
+- input.png: a raster figure ({W} x {H} px)
+- program.svg: an SVG program that is meant to reproduce input.png exactly
+
+Task: edit program.svg so that its rendering matches input.png as closely as possible.
+- The scorer renders program.svg with its root viewBox forced to "0 0 {W} {H}", so SVG user units = input.png pixels.
+- Keep the code clean and editable: native SVG elements (text, rect, line, polyline, polygon, ellipse, path), keep the
+  existing structure, classes and grouping where they are right; no <image>, no raster data, no pixel tracing.
+- Only the final program.svg in this directory is scored. Stop when you cannot improve it further.
+- Your number of turns is limited ({K} turns); batch several actions per turn where you can.
+- Make concrete edits to program.svg early; you can refine afterwards.
+
+Tools: all Claude Code tools (Bash, Read, Write, Edit, Glob, Grep, TodoWrite, Task). `python` has numpy, PIL, scipy,
+scikit-image, opencv (cv2), cairosvg, lxml, torch and lpips, so you can write your own rendering, measurement and
+comparison scripts. MCP tools: render (renders exactly as the scorer does), compare (input | render side by side),
+pixel_diff (heatmap, difference boxes, LPIPS).{EXTRA}
