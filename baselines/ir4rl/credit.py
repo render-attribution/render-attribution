@@ -1,7 +1,7 @@
 """IR4RL process advantage from prefix scores (our reimplementation of Kaduri et al., arXiv 2609.34587, Sec. 4).
 
 A^proc_t = sum_{j: b_j >= t} lam^(b_j - t) Delta_j (eq. 4) and A_{i,t} = A^outcome_i + alpha * A^proc_{i,t} (eq. 5).
-For TikZ a boundary follows every top-level statement. Prefixes that paint nothing or fail to render keep the previous score.
+For TikZ a boundary follows every top-level statement. A prefix that paints nothing scores -1, as in the IR4RL paper; one that fails to render keeps the previous score.
 """
 import re
 

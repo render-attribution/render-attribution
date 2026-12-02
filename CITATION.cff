@@ -9,7 +9,7 @@ authors:
 preferred-citation:
   type: article
   title: "Who Drew That Pixel? Fine-Grained Visual Attribution for Image-to-Code Generation and Editing"
-  journal: "arXiv preprint arXiv:TBD.00000"
+  journal: "arXiv preprint arXiv:2612.00307"
   year: 2026
   authors:
     - name: "Hexuan Wang"

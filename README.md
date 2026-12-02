@@ -1,7 +1,7 @@
 # Who Drew That Pixel? Fine-Grained Visual Attribution for Image-to-Code Generation and Editing
 
 <p align="center">
-  <a href="https://arxiv.org/abs/TBD.00000"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="Paper"></a>
+  <a href="https://arxiv.org/abs/2612.00307"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="Paper"></a>
   &nbsp;&nbsp;
   <a href="https://render-attribution.github.io"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Project-Page-3F6496?style=for-the-badge" alt="Project page"></a>
   &nbsp;&nbsp;
@@ -95,7 +95,7 @@ We trained every run on two NVIDIA RTX PRO 6000 GPUs with 96 GB each. On each GP
 | `tikz.yaml` | 200 | 8.5 h | 153 s |
 | `html.yaml` | 300 | 7.2 h | 87 s |
 
-GRPO takes the same time as RA-GRPO, within 1.3%.
+Element credit adds at most 1.3% to the time of a training step compared with GRPO.
 
 `launch.sh` first does a 2-step check in `runs/svg_ragrpo/smoke` and then the full run in `runs/svg_ragrpo/run`, which holds
 
@@ -144,7 +144,7 @@ The tests take about a minute and end with `all smoke tests passed`.
 @article{wang2026whodrew,
   title   = {Who Drew That Pixel? Fine-Grained Visual Attribution for Image-to-Code Generation and Editing},
   author  = {Hexuan Wang and Zixian Ma and Ranjay Krishna and Jaemin Cho},
-  journal = {arXiv preprint arXiv:TBD.00000},
+  journal = {arXiv preprint arXiv:2612.00307},
   year    = {2026}
 }
 ```
